@@ -1,0 +1,154 @@
+<main class="shell">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Gradeflow terrain control simulator</p>
+      <h1>Engineering dashboard</h1>
+    </div>
+    <div class="connection" [class.offline]="disconnected()">
+      <span class="dot"></span>
+      {{ disconnected() ? 'Disconnected' : 'API connected' }}
+    </div>
+  </header>
+
+  @if (loading()) {
+    <section class="state-panel">
+      <div class="spinner"></div>
+      <p>Loading simulator state...</p>
+    </section>
+  } @else {
+    @if (error()) {
+      <section class="alert" role="alert">
+        {{ error() }}
+      </section>
+    }
+
+    <section class="controls" aria-label="Simulation controls">
+      <button type="button" (click)="start()" [disabled]="busy()">Start</button>
+      <button type="button" (click)="stop()" [disabled]="busy()">Stop</button>
+      <button type="button" (click)="reset()" [disabled]="busy()">Reset</button>
+
+      <div class="segmented" aria-label="Mode">
+        <button
+          type="button"
+          [class.active]="selectedMode() === 'manual'"
+          (click)="changeMode('manual')"
+          [disabled]="busy()"
+        >
+          Manual
+        </button>
+        <button
+          type="button"
+          [class.active]="selectedMode() === 'automatic'"
+          (click)="changeMode('automatic')"
+          [disabled]="busy()"
+        >
+          Automatic
+        </button>
+      </div>
+
+      <label class="fault-select">
+        <span>Test fault</span>
+        <select
+          [ngModel]="selectedFault()"
+          (ngModelChange)="selectedFault.set($event)"
+          [disabled]="busy()"
+        >
+          <option value="sensor_unavailable">Sensor unavailable</option>
+          <option value="stale_timestamp">Stale timestamp</option>
+          <option value="impossible_numeric_value">Impossible numeric value</option>
+          <option value="sudden_unrealistic_elevation_jump">Unrealistic elevation jump</option>
+          <option value="position_outside_terrain_profile">Outside terrain profile</option>
+        </select>
+      </label>
+      <button type="button" class="fault-button" (click)="injectFault()" [disabled]="busy()">
+        Inject fault
+      </button>
+    </section>
+
+    <section class="summary-grid" aria-label="Current simulation values">
+      <article class="metric">
+        <span class="label">Position</span>
+        <strong>{{ formatNumber(latestState()?.reading?.position) }}</strong>
+      </article>
+      <article class="metric">
+        <span class="label">Target elevation</span>
+        <strong>{{ formatNumber(latestState()?.evaluation?.target_elevation) }}</strong>
+      </article>
+      <article class="metric">
+        <span class="label">Actual elevation</span>
+        <strong>{{ formatNumber(latestState()?.reading?.blade_elevation) }}</strong>
+      </article>
+      <article class="metric">
+        <span class="label">Grade error</span>
+        <strong>{{ formatNumber(latestState()?.evaluation?.signed_grade_error) }}</strong>
+      </article>
+      <article class="metric">
+        <span class="label">Grade status</span>
+        <strong>{{ latestState()?.evaluation?.grade_status ?? 'n/a' }}</strong>
+      </article>
+      <article
+        class="metric guidance"
+        [class.raise]="guidanceClass() === 'raise'"
+        [class.lower]="guidanceClass() === 'lower'"
+        [class.hold]="guidanceClass() === 'hold'"
+        [class.safe-stop]="guidanceClass() === 'safe-stop'"
+      >
+        <span class="label">Guidance</span>
+        <strong>{{ latestState()?.evaluation?.guidance ?? 'n/a' }}</strong>
+      </article>
+      <article class="metric">
+        <span class="label">Sensor health</span>
+        <strong>{{ latestState()?.reading?.sensor_status ?? 'n/a' }}</strong>
+      </article>
+      <article class="metric">
+        <span class="label">Mode</span>
+        <strong>{{ status()?.mode ?? 'n/a' }}</strong>
+      </article>
+    </section>
+
+    <section class="workspace">
+      <article class="panel terrain-panel">
+        <div class="panel-header">
+          <h2>Terrain profile</h2>
+          <span>{{ terrain().length }} points</span>
+        </div>
+        <div class="terrain-list">
+          @for (point of terrain(); track point.position) {
+            <div class="terrain-row">
+              <span>{{ formatNumber(point.position) }}</span>
+              <div class="track">
+                <span [style.width.%]="point.elevation - 89"></span>
+              </div>
+              <strong>{{ formatNumber(point.elevation) }}</strong>
+            </div>
+          }
+        </div>
+      </article>
+
+      <article class="panel diagnostics-panel">
+        <div class="panel-header">
+          <h2>Recent diagnostics</h2>
+          <span>{{ diagnostics().length }} events</span>
+        </div>
+        @if (diagnostics().length === 0) {
+          <p class="empty">No diagnostics reported.</p>
+        } @else {
+          <div class="diagnostic-list">
+            @for (event of diagnostics(); track event.fault_code + event.message) {
+              <div class="diagnostic">
+                <div>
+                  <strong>{{ event.fault_code }}</strong>
+                  <p>{{ event.message }}</p>
+                </div>
+                <div class="diag-meta">
+                  <span>{{ event.severity }}</span>
+                  <span>x{{ event.repeat_count ?? 1 }}</span>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </article>
+    </section>
+  }
+</main>

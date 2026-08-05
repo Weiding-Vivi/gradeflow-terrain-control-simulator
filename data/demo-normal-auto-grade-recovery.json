@@ -1,0 +1,308 @@
+{
+  "scenario": "normal_auto_grade_recovery",
+  "description": "Machine follows changing terrain. Initial grade error is large, automatic response gradually reduces error, and the system reaches ON_GRADE.",
+  "terrain": [
+    {
+      "position": 0.0,
+      "elevation": 100.0
+    },
+    {
+      "position": 10.0,
+      "elevation": 103.0
+    },
+    {
+      "position": 20.0,
+      "elevation": 99.0
+    },
+    {
+      "position": 30.0,
+      "elevation": 104.0
+    },
+    {
+      "position": 40.0,
+      "elevation": 102.0
+    }
+  ],
+  "simulation_mode": "automatic",
+  "response_gain": 0.55,
+  "acceptance_markers": {
+    "initial_guidance": "LOWER",
+    "initial_absolute_grade_error": 4,
+    "final_grade_status": "ON_GRADE",
+    "final_guidance": "HOLD"
+  },
+  "readings": [
+    {
+      "step": 0,
+      "reading": {
+        "position": 0.0,
+        "blade_elevation": 104.0,
+        "tolerance": 0.35,
+        "timestamp_seconds": 0.0,
+        "sensor_status": "HEALTHY"
+      },
+      "state": {
+        "reading": {
+          "position": 0,
+          "blade_elevation": 104,
+          "tolerance": 0.35,
+          "timestamp_seconds": 0,
+          "sensor_status": "HEALTHY",
+          "previous_blade_elevation": null,
+          "max_blade_elevation_change": null
+        },
+        "clock": {
+          "current_time_seconds": 1,
+          "stale_after_seconds": 5
+        },
+        "evaluation": {
+          "target_elevation": 100,
+          "signed_grade_error": 4,
+          "absolute_grade_error": 4,
+          "grade_status": "CUT",
+          "guidance": "LOWER",
+          "reason": "blade is above target"
+        },
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 1,
+      "reading": {
+        "position": 5.0,
+        "blade_elevation": 102.625,
+        "tolerance": 0.35,
+        "timestamp_seconds": 1.0,
+        "sensor_status": "HEALTHY"
+      },
+      "state": {
+        "reading": {
+          "position": 5,
+          "blade_elevation": 102.625,
+          "tolerance": 0.35,
+          "timestamp_seconds": 1,
+          "sensor_status": "HEALTHY",
+          "previous_blade_elevation": 104,
+          "max_blade_elevation_change": 10
+        },
+        "clock": {
+          "current_time_seconds": 2,
+          "stale_after_seconds": 5
+        },
+        "evaluation": {
+          "target_elevation": 101.5,
+          "signed_grade_error": 1.125,
+          "absolute_grade_error": 1.125,
+          "grade_status": "CUT",
+          "guidance": "LOWER",
+          "reason": "blade is above target"
+        },
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 2,
+      "reading": {
+        "position": 10.0,
+        "blade_elevation": 102.83125,
+        "tolerance": 0.35,
+        "timestamp_seconds": 2.0,
+        "sensor_status": "HEALTHY"
+      },
+      "state": {
+        "reading": {
+          "position": 10,
+          "blade_elevation": 102.831,
+          "tolerance": 0.35,
+          "timestamp_seconds": 2,
+          "sensor_status": "HEALTHY",
+          "previous_blade_elevation": 102.625,
+          "max_blade_elevation_change": 10
+        },
+        "clock": {
+          "current_time_seconds": 3,
+          "stale_after_seconds": 5
+        },
+        "evaluation": {
+          "target_elevation": 103,
+          "signed_grade_error": -0.16875,
+          "absolute_grade_error": 0.16875,
+          "grade_status": "ON_GRADE",
+          "guidance": "HOLD",
+          "reason": "within tolerance"
+        },
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 3,
+      "reading": {
+        "position": 15.0,
+        "blade_elevation": 101.8240625,
+        "tolerance": 0.35,
+        "timestamp_seconds": 3.0,
+        "sensor_status": "HEALTHY"
+      },
+      "state": {
+        "reading": {
+          "position": 15,
+          "blade_elevation": 101.824,
+          "tolerance": 0.35,
+          "timestamp_seconds": 3,
+          "sensor_status": "HEALTHY",
+          "previous_blade_elevation": 102.831,
+          "max_blade_elevation_change": 10
+        },
+        "clock": {
+          "current_time_seconds": 4,
+          "stale_after_seconds": 5
+        },
+        "evaluation": {
+          "target_elevation": 101,
+          "signed_grade_error": 0.824062,
+          "absolute_grade_error": 0.824062,
+          "grade_status": "CUT",
+          "guidance": "LOWER",
+          "reason": "blade is above target"
+        },
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 4,
+      "reading": {
+        "position": 20.0,
+        "blade_elevation": 100.270828125,
+        "tolerance": 0.35,
+        "timestamp_seconds": 4.0,
+        "sensor_status": "HEALTHY"
+      },
+      "state": {
+        "reading": {
+          "position": 20,
+          "blade_elevation": 100.271,
+          "tolerance": 0.35,
+          "timestamp_seconds": 4,
+          "sensor_status": "HEALTHY",
+          "previous_blade_elevation": 101.824,
+          "max_blade_elevation_change": 10
+        },
+        "clock": {
+          "current_time_seconds": 5,
+          "stale_after_seconds": 5
+        },
+        "evaluation": {
+          "target_elevation": 99,
+          "signed_grade_error": 1.27083,
+          "absolute_grade_error": 1.27083,
+          "grade_status": "CUT",
+          "guidance": "LOWER",
+          "reason": "blade is above target"
+        },
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 5,
+      "reading": {
+        "position": 25.0,
+        "blade_elevation": 100.94687265625,
+        "tolerance": 0.35,
+        "timestamp_seconds": 5.0,
+        "sensor_status": "HEALTHY"
+      },
+      "state": {
+        "reading": {
+          "position": 25,
+          "blade_elevation": 100.947,
+          "tolerance": 0.35,
+          "timestamp_seconds": 5,
+          "sensor_status": "HEALTHY",
+          "previous_blade_elevation": 100.271,
+          "max_blade_elevation_change": 10
+        },
+        "clock": {
+          "current_time_seconds": 6,
+          "stale_after_seconds": 5
+        },
+        "evaluation": {
+          "target_elevation": 101.5,
+          "signed_grade_error": -0.553127,
+          "absolute_grade_error": 0.553127,
+          "grade_status": "FILL",
+          "guidance": "RAISE",
+          "reason": "blade is below target"
+        },
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 6,
+      "reading": {
+        "position": 30.0,
+        "blade_elevation": 102.6260926953125,
+        "tolerance": 0.35,
+        "timestamp_seconds": 6.0,
+        "sensor_status": "HEALTHY"
+      },
+      "state": {
+        "reading": {
+          "position": 30,
+          "blade_elevation": 102.626,
+          "tolerance": 0.35,
+          "timestamp_seconds": 6,
+          "sensor_status": "HEALTHY",
+          "previous_blade_elevation": 100.947,
+          "max_blade_elevation_change": 10
+        },
+        "clock": {
+          "current_time_seconds": 7,
+          "stale_after_seconds": 5
+        },
+        "evaluation": {
+          "target_elevation": 104,
+          "signed_grade_error": -1.37391,
+          "absolute_grade_error": 1.37391,
+          "grade_status": "FILL",
+          "guidance": "RAISE",
+          "reason": "blade is below target"
+        },
+        "diagnostics": []
+      }
+    },
+    {
+      "step": 7,
+      "reading": {
+        "position": 35.0,
+        "blade_elevation": 102.83174171289062,
+        "tolerance": 0.35,
+        "timestamp_seconds": 7.0,
+        "sensor_status": "HEALTHY"
+      },
+      "state": {
+        "reading": {
+          "position": 35,
+          "blade_elevation": 102.832,
+          "tolerance": 0.35,
+          "timestamp_seconds": 7,
+          "sensor_status": "HEALTHY",
+          "previous_blade_elevation": 102.626,
+          "max_blade_elevation_change": 10
+        },
+        "clock": {
+          "current_time_seconds": 8,
+          "stale_after_seconds": 5
+        },
+        "evaluation": {
+          "target_elevation": 103,
+          "signed_grade_error": -0.168258,
+          "absolute_grade_error": 0.168258,
+          "grade_status": "ON_GRADE",
+          "guidance": "HOLD",
+          "reason": "within tolerance"
+        },
+        "diagnostics": []
+      }
+    }
+  ]
+}

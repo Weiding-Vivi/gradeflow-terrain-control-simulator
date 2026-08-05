@@ -1,0 +1,221 @@
+{
+  "scenario": "stale_sensor_safe_stop",
+  "description": "Machine is following terrain, GNSS/sensor timestamp becomes stale, the C++ core produces SAFE_STOP, and diagnostics are available for dashboard warning display.",
+  "terrain": [
+    {
+      "position": 0.0,
+      "elevation": 100.0
+    },
+    {
+      "position": 10.0,
+      "elevation": 103.0
+    },
+    {
+      "position": 20.0,
+      "elevation": 99.0
+    },
+    {
+      "position": 30.0,
+      "elevation": 104.0
+    },
+    {
+      "position": 40.0,
+      "elevation": 102.0
+    }
+  ],
+  "simulation_mode": "automatic",
+  "dashboard_expected": {
+    "guidance_warning": "SAFE_STOP",
+    "diagnostic_panel_has_event": true
+  },
+  "api_sequence": [
+    {
+      "endpoint": "POST /api/simulation/start",
+      "response": {
+        "status": {
+          "running": true,
+          "mode": "automatic",
+          "fault": "none",
+          "step_index": 1,
+          "latest_state": {
+            "reading": {
+              "position": 0,
+              "blade_elevation": 100,
+              "tolerance": 0.25,
+              "timestamp_seconds": 0,
+              "sensor_status": "HEALTHY",
+              "previous_blade_elevation": null,
+              "max_blade_elevation_change": null
+            },
+            "clock": {
+              "current_time_seconds": 1,
+              "stale_after_seconds": 5
+            },
+            "evaluation": {
+              "target_elevation": 100,
+              "signed_grade_error": 0,
+              "absolute_grade_error": 0,
+              "grade_status": "ON_GRADE",
+              "guidance": "HOLD",
+              "reason": "within tolerance"
+            },
+            "diagnostics": []
+          }
+        },
+        "state": {
+          "reading": {
+            "position": 0,
+            "blade_elevation": 100,
+            "tolerance": 0.25,
+            "timestamp_seconds": 0,
+            "sensor_status": "HEALTHY",
+            "previous_blade_elevation": null,
+            "max_blade_elevation_change": null
+          },
+          "clock": {
+            "current_time_seconds": 1,
+            "stale_after_seconds": 5
+          },
+          "evaluation": {
+            "target_elevation": 100,
+            "signed_grade_error": 0,
+            "absolute_grade_error": 0,
+            "grade_status": "ON_GRADE",
+            "guidance": "HOLD",
+            "reason": "within tolerance"
+          },
+          "diagnostics": []
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/faults/stale_timestamp",
+      "response": {
+        "running": true,
+        "mode": "automatic",
+        "fault": "stale_timestamp",
+        "step_index": 1,
+        "latest_state": {
+          "reading": {
+            "position": 0,
+            "blade_elevation": 100,
+            "tolerance": 0.25,
+            "timestamp_seconds": 0,
+            "sensor_status": "HEALTHY",
+            "previous_blade_elevation": null,
+            "max_blade_elevation_change": null
+          },
+          "clock": {
+            "current_time_seconds": 1,
+            "stale_after_seconds": 5
+          },
+          "evaluation": {
+            "target_elevation": 100,
+            "signed_grade_error": 0,
+            "absolute_grade_error": 0,
+            "grade_status": "ON_GRADE",
+            "guidance": "HOLD",
+            "reason": "within tolerance"
+          },
+          "diagnostics": []
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/simulation/start",
+      "response": {
+        "status": {
+          "running": true,
+          "mode": "automatic",
+          "fault": "stale_timestamp",
+          "step_index": 2,
+          "latest_state": {
+            "reading": {
+              "position": 5,
+              "blade_elevation": 101.5,
+              "tolerance": 0.25,
+              "timestamp_seconds": -59,
+              "sensor_status": "HEALTHY",
+              "previous_blade_elevation": 100,
+              "max_blade_elevation_change": 10
+            },
+            "clock": {
+              "current_time_seconds": 2,
+              "stale_after_seconds": 5
+            },
+            "evaluation": {
+              "target_elevation": null,
+              "signed_grade_error": null,
+              "absolute_grade_error": null,
+              "grade_status": "INVALID",
+              "guidance": "SAFE_STOP",
+              "reason": "reading is stale"
+            },
+            "diagnostics": [
+              {
+                "timestamp_seconds": -59,
+                "component": "grade_control_core",
+                "severity": "ERROR",
+                "fault_code": "STALE_READING",
+                "message": "reading is stale"
+              }
+            ]
+          }
+        },
+        "state": {
+          "reading": {
+            "position": 5,
+            "blade_elevation": 101.5,
+            "tolerance": 0.25,
+            "timestamp_seconds": -59,
+            "sensor_status": "HEALTHY",
+            "previous_blade_elevation": 100,
+            "max_blade_elevation_change": 10
+          },
+          "clock": {
+            "current_time_seconds": 2,
+            "stale_after_seconds": 5
+          },
+          "evaluation": {
+            "target_elevation": null,
+            "signed_grade_error": null,
+            "absolute_grade_error": null,
+            "grade_status": "INVALID",
+            "guidance": "SAFE_STOP",
+            "reason": "reading is stale"
+          },
+          "diagnostics": [
+            {
+              "timestamp_seconds": -59,
+              "component": "grade_control_core",
+              "severity": "ERROR",
+              "fault_code": "STALE_READING",
+              "message": "reading is stale"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": "GET /api/diagnostics",
+      "response": {
+        "events": [
+          {
+            "timestamp_seconds": -59,
+            "last_timestamp_seconds": -59,
+            "component": "grade_control_core",
+            "severity": "ERROR",
+            "fault_code": "STALE_READING",
+            "message": "reading is stale",
+            "repeat_count": 1
+          }
+        ]
+      }
+    }
+  ],
+  "acceptance_markers": {
+    "fault_guidance": "SAFE_STOP",
+    "fault_grade_status": "INVALID",
+    "diagnostic_fault_code": "STALE_READING"
+  }
+}
